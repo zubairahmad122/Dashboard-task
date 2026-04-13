@@ -1,0 +1,12 @@
+{
+  "id": 1,
+  "name": "Dr. Luca",
+  "email": "luca.rossi@medschool.edu",
+  "avatar": "DL",
+  "role": "Medical Student",
+  "xp": 750,
+  "maxXp": 1000,
+  "level": 5,
+  "points": 2450,
+  "streakDays": 12
+}

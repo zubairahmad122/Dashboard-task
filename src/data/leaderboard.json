@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "name": "Giulia Verdini",
+    "score": 2980,
+    "avatar": "GV",
+    "rank": 1,
+    "badge": "gold",
+    "label": "Winner"
+  },
+  {
+    "id": 2,
+    "name": "Giulia Verdini",
+    "score": 2721,
+    "avatar": "GV",
+    "rank": 2,
+    "badge": "silver",
+    "label": null
+  },
+  {
+    "id": 3,
+    "name": "Giulia Verdini",
+    "score": 2579,
+    "avatar": "GV",
+    "rank": 3,
+    "badge": "bronze",
+    "label": null
+  },
+  {
+    "id": 4,
+    "name": "Giulia Verdini",
+    "score": 2579,
+    "avatar": "GV",
+    "rank": 4,
+    "badge": null,
+    "label": null
+  }
+]

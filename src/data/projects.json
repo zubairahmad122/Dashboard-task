@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "title": "Admin logica test 1",
+    "description": "Lorem ipsum is simply dummy text of the printing and typesetting industry.",
+    "status": "completed",
+    "category": "Logica",
+    "xp": 345
+  },
+  {
+    "id": 2,
+    "title": "Admin logica test 2",
+    "description": "Lorem ipsum is simply dummy text of the printing and typesetting industry.",
+    "status": "in-progress",
+    "category": "Logica",
+    "xp": 500
+  },
+  {
+    "id": 3,
+    "title": "Admin logica test 3",
+    "description": "Lorem ipsum is simply dummy text of the printing and typesetting industry.",
+    "status": "completed",
+    "category": "Logica",
+    "xp": 650
+  },
+  {
+    "id": 4,
+    "title": "Admin logica test 4",
+    "description": "Lorem ipsum is simply dummy text of the printing and typesetting industry.",
+    "status": "pending",
+    "category": "Logica",
+    "xp": 800
+  },
+  {
+    "id": 5,
+    "title": "Admin logica test 5",
+    "description": "Lorem ipsum is simply dummy text of the printing and typesetting industry.",
+    "status": "in-progress",
+    "category": "Logica",
+    "xp": 420
+  },
+  {
+    "id": 6,
+    "title": "Admin logica test 6",
+    "description": "Lorem ipsum is simply dummy text of the printing and typesetting industry.",
+    "status": "pending",
+    "category": "Logica",
+    "xp": 550
+  }
+]
