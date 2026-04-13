@@ -1,6 +1,8 @@
 # MedBoard Dashboard
 
-A pixel-structured, responsive dashboard UI built with React 19, Tailwind CSS 4, and Zustand for state management. Features a medical education theme with project management, leaderboard, and progress tracking. Design reference: [bachecaa.vercel.app](https://bachecaa.vercel.app/).
+A responsive medical education dashboard built with React 19, Tailwind CSS 4, and Zustand. Features project management, leaderboard rankings, and XP progress tracking.
+
+Design reference: [bachecaa.vercel.app](https://bachecaa.vercel.app/)
 
 ## Getting Started
 
@@ -9,72 +11,102 @@ pnpm install
 pnpm dev
 ```
 
-## Component Structure
+## Project Structure
 
 ```
 src/
 ├── api/
-│   └── index.js              # Mock API with simulated network delays
+│   └── index.js               # Mock API with simulated network delays
 ├── components/
-│   ├── Sidebar.jsx            # Blue left navigation, responsive (hamburger on mobile)
-│   ├── ProgressSection.jsx    # Gradient banner with doctor images + striped XP bar
-│   ├── ProjectList.jsx        # Scrollable project cards fetched from API
-│   └── Leaderboard.jsx        # Dark blue gradient panel with ranked users
+│   ├── Sidebar.jsx             # Blue navigation with smooth mobile slide-in
+│   ├── ProgressSection.jsx     # Gradient banner with doctor images + XP bar
+│   ├── ProjectList.jsx         # Scrollable project cards from API
+│   └── Leaderboard.jsx         # Dark gradient panel with ranked users
+├── constants/
+│   └── index.js                # Centralized static data (images, text, config)
 ├── data/
-│   ├── projects.json          # 6 mock test projects
-│   ├── leaderboard.json       # 4 ranked users with scores
-│   └── user.json              # Current user profile
+│   ├── projects.json           # 6 mock test projects
+│   ├── leaderboard.json        # 4 ranked users with scores
+│   └── user.json               # Current user profile
 ├── store/
-│   └── useStore.js            # Zustand store with slice pattern
-├── App.jsx                    # Root responsive layout with lazy loading
-├── main.jsx                   # React entry point
-└── index.css                  # Tailwind + custom animations
+│   └── useStore.js             # Zustand store (slice pattern)
+├── App.jsx                     # Root layout with lazy loading
+├── main.jsx                    # React entry point
+└── index.css                   # Tailwind + custom animations
 ```
 
-## State Management — Zustand
+## Constants
 
-The store uses the **slice pattern** with 4 slices:
+All static data is centralized in `src/constants/index.js`:
 
-- **userSlice** — User profile, loading/error states, `fetchUser()`
-- **projectSlice** — Projects array, selected project, `fetchProjects()`, `selectProject()`
-- **leaderboardSlice** — Ranked users, `fetchLeaderboard()`
-- **uiSlice** — Active menu, mobile sidebar state
+| Export             | Description                                      |
+|--------------------|--------------------------------------------------|
+| `IMAGES`           | Image paths (logo, avatar, icons, etc.)          |
+| `TEXT`             | UI strings (greeting, labels, button text)       |
+| `XP_CONFIG`        | XP milestones, animation width/delay             |
+| `SCORE_BADGE`      | Header score badge value                         |
+| `NETWORK_CONFIG`   | API delay range, error rate, error message        |
+| `SKELETON_COUNT`   | Number of skeleton placeholders during loading   |
+| `LEADERBOARD_STARS`| Star count mapping by leaderboard rank           |
 
-## API Integration
+## State Management
+
+Zustand store with 4 slices:
+
+| Slice              | State & Actions                                               |
+|--------------------|---------------------------------------------------------------|
+| `userSlice`        | `user`, `userLoading`, `userError`, `fetchUser()`             |
+| `projectSlice`     | `projects`, `selectedProject`, `fetchProjects()`, `selectProject()` |
+| `leaderboardSlice` | `leaderboardUsers`, `leaderboardLoading`, `fetchLeaderboard()`|
+| `uiSlice`          | `activeMenu`, `mobileSidebarOpen`, `setMobileSidebarOpen()`, `setActiveMenu()` |
+
+## API
 
 Mock API in `src/api/index.js` with simulated network behavior:
 
-| Endpoint      | Method | Description                     |
-|---------------|--------|---------------------------------|
-| /projects     | GET    | Fetches 6 test project cards    |
-| /leaderboard  | GET    | Fetches ranked user list        |
-| /user         | GET    | Fetches current user profile    |
+| Function           | Returns             | Source Data          |
+|--------------------|---------------------|----------------------|
+| `fetchProjects()`  | Project cards array | `data/projects.json` |
+| `fetchLeaderboard()`| Ranked user list   | `data/leaderboard.json` |
+| `fetchUser()`      | User profile object | `data/user.json`     |
 
-Features: 300–800ms random delay, 5% error rate, loading skeletons, error states with retry.
-
-## Animations & UX
-
-- Progress bar animates width on load with striped pattern
-- Hover effects (shadow + scale) on cards
-- Fade-in / slide-up entrance animations
-- Skeleton loading while fetching
-- Custom blue scrollbar
-
-## Performance
-
-- `React.lazy()` + `Suspense` for ProjectList, Leaderboard
-- `React.memo()` on all components
-- Zustand selector-based re-renders
-- `useCallback` for stable event handlers
+Network simulation: 300–800ms random delay, 5% error rate, loading skeletons, error states with retry.
 
 ## Responsive Design
 
-Single responsive layout using Tailwind breakpoints:
+Single layout using Tailwind `lg:` breakpoint (1024px):
 
-- **Small screens (< 1024px)**: Hamburger sidebar, stacked panels, simplified header
-- **Large+ (lg/1024px)**: Full sidebar, horizontal panel layout, score badge visible
+- **Mobile (< 1024px)** — Hamburger menu, sidebar slides in as fixed overlay with backdrop blur, panels stack vertically
+- **Desktop (≥ 1024px)** — Static sidebar, horizontal two-column panel layout (ProjectList + Leaderboard), score badge visible
+
+### Mobile Sidebar Animation
+
+- Fixed positioning with `translateX` slide transition (300ms cubic-bezier spring curve)
+- GPU-accelerated via `will-change-transform`
+- Backdrop overlay fades in/out with `backdrop-blur`
+- Close button with `active:scale-90` press feedback
+
+## Animations & UX
+
+- XP progress bar animates width on load with striped gradient
+- Card hover effects (shadow lift + subtle scale)
+- Fade-in and slide-up entrance animations
+- Skeleton loading placeholders during data fetch
+- Custom styled scrollbar
+- Hamburger button press animation
+
+## Performance
+
+- `React.lazy()` + `Suspense` for ProjectList and Leaderboard
+- `React.memo()` on all child components
+- Zustand selector-based re-renders (no unnecessary updates)
+- `structuredClone` in mock API to prevent reference mutations
 
 ## Tech Stack
 
-- React 19, Vite 8, Tailwind CSS 4, Zustand 5
-- Font Awesome 6 (CDN), Custom SVG icons, Nunito font (Google Fonts)
+- **React 19** — UI framework
+- **Vite 8** — Build tool
+- **Tailwind CSS 4** — Utility-first styling
+- **Zustand 5** — State management
+- **Font Awesome 6** — Icons (CDN)
+- **Nunito** — Primary font (Google Fonts)
